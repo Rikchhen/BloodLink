@@ -1,0 +1,73 @@
+# The scaffold repository that create-next-app left inside bloodlink-web.
+# It was moved aside so the web client could join this repository, and it
+# holds commit logs belonging to another account.
+.git-createnextapp-backup/
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js build output
+.next/
+out/
+build/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment files. Never commit real credentials.
+# The Gmail app password is supplied through the shell, not through a file.
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Databases and runtime data. These hold account records and password
+# hashes, and they are rebuilt by the server on first start.
+backend/data/
+backend/data-report/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Local mail and message outboxes used during development
+**/email-outbox/
+**/phone-outbox/
+
+# Uploaded profile photographs
+backend/uploads/
+**/public/uploads/
+
+# Logs
+*.log
+server.log
+server-error.log
+npm-debug.log*
+yarn-error.log*
+
+# Test and coverage output
+coverage/
+.vitest/
+
+# Editor and operating system files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Scratch files produced while drafting the report
+rep.txt
+rep2.txt
+sample.txt
+report/project1/trim.py
+report/**/_render.html
+report/**/_term.html
+report/images/_*
+
+# The written report, its figures and the scripts that build it are kept
+# out of this repository. It holds coursework rather than code, and the
+# screenshots inside it contain seeded personal details.
+report/

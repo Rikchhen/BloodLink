@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Blood Link design tokens
+   Mirrors the Flutter mobile app: primary #A72636, Bricolage
+   Grotesque, Material 3 surfaces, 12px control radii. The soft
+   "clay" depth echoes the rounded 3D characters in the logo.
+   ============================================================ */
+@theme {
+  /* Brand ramp, built around the mobile app's #A72636 */
+  --color-brand-50: #fdf3f4;
+  --color-brand-100: #fbe4e7;
+  --color-brand-200: #f6ccd1;
+  --color-brand-300: #eda4ad;
+  --color-brand-400: #e07183;
+  --color-brand-500: #c93d54;
+  --color-brand-600: #a72636; /* primary — matches app_colors.dart */
+  --color-brand-700: #8e1f2d;
+  --color-brand-800: #771c28;
+  --color-brand-900: #661b25;
+
+  /* The brighter red of the heart the characters are holding */
+  --color-heart: #ef3b47;
+
+  /* Neutrals, warmed slightly so they sit with the red */
+  --color-ink: #1b1113;
+  --color-ink-soft: #645155;
+  --color-line: #f0e3e5;
+  --color-cream: #fdf8f8;
+
+  /* Devanagari sits after the brand face: Latin keeps Bricolage, Nepali
+     falls through to Noto rather than an arbitrary system font. */
+  --font-display: var(--font-bricolage), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-bricolage), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+
+  /* 12px control radius carried over from the mobile theme */
+  --radius-control: 0.75rem;
+  --radius-card: 1.5rem;
+  --radius-blob: 2.5rem;
+
+  /* Clay elevation: warm-tinted, soft, never harsh black */
+  --shadow-clay-sm: 0 2px 8px rgba(167, 38, 54, 0.06);
+  --shadow-clay: 0 10px 30px -10px rgba(167, 38, 54, 0.18), 0 2px 8px rgba(27, 17, 19, 0.04);
+  --shadow-clay-lg: 0 28px 60px -22px rgba(167, 38, 54, 0.3), 0 6px 18px rgba(27, 17, 19, 0.05);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  /* Bricolage Grotesque ships optical sizing; let it track the text size */
+  font-optical-sizing: auto;
+}
+
+/* Scroll-reveal. Only hide the starting state when scripting is actually
+   available — with JS off, nothing is ever there to add .is-visible, so
+   content must stay visible rather than stranded at opacity 0. */
+@media (scripting: enabled) {
+  [data-reveal] {
+    opacity: 0;
+  }
+}
+
+[data-reveal].is-visible {
+  animation: reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Honour the user's motion preference everywhere, including the
+   decorative floating blobs behind the hero. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* A single, consistently branded focus ring */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-brand-600);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
+}
+
+::selection {
+  background: var(--color-brand-100);
+  color: var(--color-brand-800);
+}

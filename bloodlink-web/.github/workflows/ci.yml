@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: bloodlink-web/package-lock.json
+
+      # The app lives in a subfolder, so every step runs from there.
+      - name: Install
+        working-directory: bloodlink-web
+        run: npm ci
+
+      - name: Type check
+        working-directory: bloodlink-web
+        run: npx tsc --noEmit
+
+      - name: Lint
+        working-directory: bloodlink-web
+        run: npx eslint .
+
+      - name: Test
+        working-directory: bloodlink-web
+        run: npm test
+
+      - name: Build
+        working-directory: bloodlink-web
+        run: npm run build
